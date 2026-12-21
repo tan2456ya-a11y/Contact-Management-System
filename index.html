@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectly | Contact Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside class="sidebar"><a class="logo" href="#">connect<span>ly</span>.</a>
+        <p class="side-label">WORKSPACE</p><a class="side-link active" href="#">▦ &nbsp; All contacts</a>
+        <div class="side-bottom">CONTACT MANAGER<br><small>Organise your people, simply.</small></div>
+    </aside>
+    <main class="main">
+        <header>
+            <div>
+                <p class="eyebrow">YOUR ADDRESS BOOK</p>
+                <h1>Contacts</h1>
+            </div><button id="addTop" class="primary">＋ Add contact</button>
+        </header>
+        <section class="toolbar">
+            <div class="search">⌕ <input id="searchInput" type="search" placeholder="Search name, email or company...">
+            </div><select id="filterSelect">
+                <option value="all">All contacts</option>
+                <option value="favourite">Favourites</option>
+                <option value="work">Work</option>
+                <option value="personal">Personal</option>
+            </select>
+            <div class="data-actions"><button id="exportBtn">Export JSON ↓</button><label class="import-btn">Import JSON
+                    ↑<input id="importInput" type="file" accept=".json,application/json" hidden></label></div>
+        </section>
+        <section class="summary">
+            <div><span>Total contacts</span><strong id="totalCount">0</strong></div>
+            <div><span>Favourites</span><strong id="favCount">0</strong></div>
+            <div><span>Work contacts</span><strong id="workCount">0</strong></div>
+        </section>
+        <div class="list-heading">
+            <h2>All people</h2><span id="showingCount"></span>
+        </div>
+        <section id="contactList" class="contact-list"></section>
+        <p id="emptyState" class="empty">No contacts yet. Add your first contact to get started.</p>
+    </main>
+    <div class="modal" id="contactModal" aria-hidden="true">
+        <div class="dialog">
+            <div class="dialog-head">
+                <div>
+                    <p class="eyebrow">CONTACT DETAILS</p>
+                    <h2 id="modalTitle">Add a contact</h2>
+                </div><button id="closeModal" class="close" aria-label="Close">×</button>
+            </div>
+            <form id="contactForm"><input type="hidden" id="contactId"><label>Full name<input id="name" required
+                        maxlength="60" placeholder="e.g. Aisha Sharma"></label>
+                <div class="two"><label>Email<input id="email" type="email" required
+                            placeholder="aisha@example.com"></label><label>Phone<input id="phone" type="tel"
+                            placeholder="+91 98765 43210"></label></div>
+                <div class="two"><label>Company<input id="company"
+                            placeholder="Company or organisation"></label><label>Category<select id="category">
+                            <option value="personal">Personal</option>
+                            <option value="work">Work</option>
+                        </select></label></div><label class="check"><input id="favourite" type="checkbox"> Mark as
+                    favourite</label>
+                <div class="dialog-actions"><button type="button" id="cancelBtn"
+                        class="secondary">Cancel</button><button type="submit" class="primary">Save contact</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
